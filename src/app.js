@@ -1,24 +1,21 @@
-const express = require("express")
-const cookieParser = require("cookie-parser")
-const path = require("path");
-const app = express()
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
-app.use(express.json())
-app.use(cookieParser())
+const app = express();
 
-/* reqiures all routes here*/
-const authRouter = require("./routes/auth.routes")
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
+);
 
-/*using all the routes here */
-app.use("/api/auth", authRouter)
+app.use(express.json());
+app.use(cookieParser());
 
-/* serve React frontend in production */
-if (process.env.NODE_ENV === "production") {
-    app.use(express.static(path.join(__dirname, "../client/dist")))
+const authRouter = require("./routes/auth.routes");
 
-    app.get("*", (req, res) => {
-        res.sendFile(path.join(__dirname, "../client/dist/index.html"))
-    })
-}
+app.use("/api/auth", authRouter);
 
-module.exports = app
+module.exports = app;
