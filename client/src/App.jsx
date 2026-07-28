@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const initialForm = {
   username: "",
   email: "",
@@ -20,7 +22,7 @@ function App() {
   const callApi = async (path, body) => {
     setMessage("")
     try {
-      const res = await fetch(`/api/auth/${path}`, {
+   const res = await fetch(`${API_URL}/api/auth/${path} `, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: body ? JSON.stringify(body) : undefined,
